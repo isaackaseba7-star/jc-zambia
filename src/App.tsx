@@ -17,8 +17,12 @@ import {
   Star,
   Activity,
   ShowerHead,
-  Wrench as WrenchIcon
+  Wrench as WrenchIcon,
+  Send,
+  Calendar,
+  ArrowRight
 } from 'lucide-react';
+import ChatWidget from './components/ChatWidget';
 
 const phoneNumber = "097 5490261";
 const whatsappNumber = "260975490261";
@@ -95,11 +99,10 @@ function Hero() {
   return (
     <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden bg-brand-blue">
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-brand-blue/90 mix-blend-multiply z-10" />
-        {/* Using a high-quality relevant image as requested. */}
+        <div className="absolute inset-0 bg-gray-900/70 z-10" />
         <img 
-          src="https://images.unsplash.com/photo-1581141849291-1125c7b692b5?auto=format&fit=crop&q=80&w=2000" 
-          alt="Professional Plumber" 
+          src="https://i.ibb.co/PvP3YYCQ/pexels-sonny-29248902.jpg" 
+          alt="Broken leaking pipe" 
           className="w-full h-full object-cover object-center"
         />
       </div>
@@ -201,7 +204,7 @@ function About() {
           >
             <div className="rounded-2xl overflow-hidden shadow-2xl relative">
               <img 
-                src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80&w=1200" 
+                src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&q=80&w=1200" 
                 alt="Plumbing work in progress" 
                 className="w-full h-full object-cover"
               />
@@ -343,6 +346,85 @@ function HowItWorks() {
   );
 }
 
+function BeforeAfterGallery() {
+  const projects = [
+    {
+      title: "Under-Sink Pipe Burst",
+      desc: "Emergency repair of a severe burst pipe under the sink, causing extensive flooding.",
+      beforeImg: "https://i.ibb.co/DDWTrkr1/pexels-kindelmedia-8488035.jpg",
+      afterImg: "https://i.ibb.co/Lzj360Vv/pexels-dxaxoxfz-12142829.jpg"
+    },
+    {
+      title: "Toilet & Bathroom Fixing",
+      desc: "Replaced an outdated, leaking toilet system with modern, efficient fixtures.",
+      beforeImg: "https://i.ibb.co/twtNBw1p/anna-elgebrant-rekstad-DO0-IWh0v-Ezk-unsplash.jpg",
+      afterImg: "https://i.ibb.co/yBW7XGwv/alex-tyson-Gw4-Jwhv-pf-I-unsplash.jpg"
+    }
+  ];
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h4 className="text-brand-orange font-bold tracking-wider uppercase mb-2">Our Work Results</h4>
+          <h2 className="text-3xl md:text-5xl font-display font-bold text-brand-blue mb-6">
+            Before & After Transformations
+          </h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            See the difference our professional plumbing services make. We turn disasters into perfectly functioning systems.
+          </p>
+        </div>
+
+        <div className="space-y-16">
+          {projects.map((project, index) => (
+            <motion.div 
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="bg-gray-50 rounded-3xl p-6 md:p-8 flex flex-col xl:flex-row items-center gap-8 shadow-sm border border-gray-100"
+            >
+              <div className="xl:w-1/3 text-center xl:text-left">
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">{project.title}</h3>
+                <p className="text-gray-600 leading-relaxed max-w-md mx-auto xl:mx-0">
+                  {project.desc}
+                </p>
+              </div>
+              
+              <div className="xl:w-2/3 flex flex-col md:flex-row items-center justify-center gap-4 w-full">
+                <div className="relative w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border-2 border-red-500/20 group">
+                  <img src={project.beforeImg} alt={`Before ${project.title}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="absolute top-4 left-4 bg-red-500 text-white px-4 py-1.5 font-bold text-sm rounded-full shadow-md backdrop-blur-sm tracking-wider">
+                    BEFORE
+                  </div>
+                  <div className="absolute inset-0 bg-red-900/10 pointer-events-none"></div>
+                </div>
+                
+                <div className="flex items-center justify-center h-12 w-12 rounded-full bg-white shadow-xl z-10 -my-6 md:my-0 md:-mx-8 shrink-0 border-2 border-gray-100 hidden md:flex">
+                  <ArrowRight className="w-6 h-6 text-gray-400" />
+                </div>
+                
+                <div className="md:hidden flex items-center justify-center p-2 mb-2">
+                   <ArrowRight className="w-6 h-6 text-gray-400 rotate-90" />
+                </div>
+
+                <div className="relative w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border-2 border-green-500/20 group">
+                  <img src={project.afterImg} alt={`After ${project.title}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="absolute top-4 right-4 bg-green-500 text-white px-4 py-1.5 font-bold text-sm rounded-full shadow-md backdrop-blur-sm tracking-wider">
+                    AFTER
+                  </div>
+                  <div className="absolute inset-0 bg-green-900/10 pointer-events-none"></div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Testimonials() {
   const reviews = [
     { name: "Joshua Chenda", text: "Great service, very fast and professional! Came to fix a burst pipe in the middle of the night. Highly recommended.", stars: 5 },
@@ -415,14 +497,204 @@ function ServiceArea() {
               </div>
             </div>
           </div>
-          <div className="md:w-[45%] h-64 md:h-auto bg-gray-200 relative">
-             <img src="https://images.unsplash.com/photo-1626071858540-bbaff0a2be29?auto=format&fit=crop&q=80&w=800" className="w-full h-full object-cover object-center mix-blend-luminosity opacity-80" alt="Lusaka City" />
-             <div className="absolute inset-0 bg-brand-blue/30 mix-blend-overlay"></div>
-             <a href="https://maps.google.com/?q=M852+8V+Lusaka" target="_blank" rel="noreferrer" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-brand-blue font-bold px-6 py-3 rounded-full shadow-xl hover:scale-105 transition-transform flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-brand-orange" />
-                View on Map
-             </a>
+          <div className="md:w-[45%] h-64 md:h-min-[400px] md:h-auto bg-gray-200 relative">
+             <iframe 
+                src="https://maps.google.com/maps?q=Kabanana%20Road,%20Lusaka,%20Zambia&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: '400px' }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Business Location"
+                className="w-full h-full"
+             ></iframe>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BookingSection() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    service: '',
+    message: ''
+  });
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const message = `*New Booking Request!*
+    
+*Name:* ${formData.name}
+*Phone:* ${formData.phone}
+*Email:* ${formData.email || 'N/A'}
+*Service:* ${formData.service}
+
+*Message/Issue Details:*
+${formData.message}
+`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+    
+    window.open(whatsappUrl, '_blank');
+    
+    setIsSubmitted(true);
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFormData({ name: '', email: '', phone: '', service: '', message: '' });
+    }, 5000);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  return (
+    <section id="booking" className="py-20 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row gap-0 bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+          
+          <div className="md:w-5/12 bg-brand-blue p-8 lg:p-12 text-white flex flex-col justify-center relative overflow-hidden">
+             <div className="absolute top-0 right-0 p-8 opacity-10">
+               <Calendar className="w-32 h-32" />
+             </div>
+             <h3 className="text-3xl font-display font-bold mb-4 relative z-10">Book a Service</h3>
+             <p className="text-blue-100 mb-8 relative z-10 leading-relaxed font-medium">
+               Need a plumber right away? Fill out the form with your details and the service you require. Our team will get back to you immediately.
+             </p>
+             <div className="space-y-6 relative z-10">
+               <div className="flex items-center gap-4">
+                 <div className="bg-brand-orange w-12 h-12 rounded-full flex items-center justify-center shrink-0 shadow-lg shadow-brand-orange/30">
+                   <PhoneCall className="w-5 h-5 text-white" />
+                 </div>
+                 <div>
+                   <p className="text-sm text-blue-200">Emergency Line</p>
+                   <p className="font-bold text-lg">{phoneNumber}</p>
+                 </div>
+               </div>
+                <div className="flex items-center gap-4">
+                 <div className="bg-brand-orange w-12 h-12 rounded-full flex items-center justify-center shrink-0 shadow-lg shadow-brand-orange/30">
+                   <Clock className="w-5 h-5 text-white" />
+                 </div>
+                 <div>
+                   <p className="text-sm text-blue-200">Working Hours</p>
+                   <p className="font-bold text-lg">24/7 Available</p>
+                 </div>
+               </div>
+             </div>
+          </div>
+
+          <div className="md:w-7/12 p-8 lg:p-12">
+            {isSubmitted ? (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12"
+              >
+                <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-500 mb-2 shadow-sm">
+                  <CheckCircle2 className="w-10 h-10" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900">Request Sent Successfully!</h3>
+                <p className="text-gray-600 max-w-md">Thank you for reaching out. A master plumber from our team will contact you shortly.</p>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label htmlFor="name" className="text-sm font-bold text-gray-700">Full Name *</label>
+                    <input 
+                      type="text" 
+                      id="name"
+                      name="name"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition-all placeholder:text-gray-400 text-gray-900 bg-gray-50/50"
+                      placeholder="e.g. John Doe"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="phone" className="text-sm font-bold text-gray-700">Phone Number *</label>
+                    <input 
+                      type="tel" 
+                      id="phone"
+                      name="phone"
+                      required
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition-all placeholder:text-gray-400 text-gray-900 bg-gray-50/50"
+                      placeholder="e.g. 097 1234567"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label htmlFor="email" className="text-sm font-bold text-gray-700">Email Address (Optional)</label>
+                    <input 
+                      type="email" 
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition-all placeholder:text-gray-400 text-gray-900 bg-gray-50/50"
+                      placeholder="john@example.com"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="service" className="text-sm font-bold text-gray-700">Service Required *</label>
+                    <select 
+                      id="service"
+                      name="service"
+                      required
+                      value={formData.service}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition-all text-gray-900 bg-gray-50/50 appearance-none"
+                    >
+                      <option value="" disabled>Select a service...</option>
+                      <option value="Emergency Plumbing">Emergency Plumbing</option>
+                      <option value="Pipe Repairs">Pipe Repairs & Installation</option>
+                      <option value="Drain Cleaning">Drain Cleaning</option>
+                      <option value="Leak Detection">Leak Detection</option>
+                      <option value="Bathroom Repairs">Toilet & Bathroom Repairs</option>
+                      <option value="Water System">Water System Installation</option>
+                      <option value="Other">Other Issues</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label htmlFor="message" className="text-sm font-bold text-gray-700">Message / Issue Description *</label>
+                  <textarea 
+                    id="message"
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={4}
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition-all placeholder:text-gray-400 text-gray-900 resize-none bg-gray-50/50"
+                    placeholder="Describe your plumbing problem..."
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-md hover:shadow-green-500/25 group"
+                >
+                  <MessageCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  Book via WhatsApp
+                </button>
+              </form>
+            )}
+          </div>
+
         </div>
       </div>
     </section>
@@ -522,14 +794,14 @@ function Footer() {
 function FloatingWhatsApp() {
   return (
     <a 
-      href={`https://wa.me/${whatsappNumber}`}
+      href={`https://wa.me/${whatsappNumber}?text=Hi%2C%20I%20would%20like%20to%20make%20a%20booking%20inquiry.`}
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center group"
-      aria-label="Chat on WhatsApp"
+      className="fixed bottom-6 left-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center group"
+      aria-label="Book on WhatsApp"
     >
-        <span className="absolute right-full mr-4 bg-white text-gray-900 text-sm font-bold py-2 px-4 rounded-xl shadow-lg border border-gray-100 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          Chat with us!
+        <span className="absolute left-full ml-4 bg-white text-gray-900 text-sm font-bold py-2 px-4 rounded-xl shadow-lg border border-gray-100 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+          Book via WhatsApp
         </span>
       <MessageCircle className="w-8 h-8" />
     </a>
@@ -545,11 +817,14 @@ export default function App() {
       <About />
       <Services />
       <HowItWorks />
+      <BeforeAfterGallery />
       <Testimonials />
       <ServiceArea />
+      <BookingSection />
       <CTASection />
       <Footer />
       <FloatingWhatsApp />
+      <ChatWidget />
     </div>
   );
 }
