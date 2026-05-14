@@ -49,7 +49,7 @@ function Navbar() {
             </div>
             <div>
               <h1 className="font-display font-bold text-xl text-brand-blue leading-tight">JC Zambia</h1>
-              <p className="text-xs text-brand-orange font-semibold tracking-wider">MOBILE PLUMBING</p>
+              <p className="text-xs text-brand-orange font-semibold tracking-wider">MOBILE PLUMBING SERVICES</p>
             </div>
           </div>
           
@@ -735,7 +735,7 @@ function Footer() {
               </div>
               <div>
                 <h1 className="font-display font-bold text-xl text-white leading-tight">JC Zambia</h1>
-                <p className="text-[10px] text-brand-orange font-bold tracking-wider">MOBILE PLUMBING</p>
+                <p className="text-[10px] text-brand-orange font-bold tracking-wider">MOBILE PLUMBING SERVICES</p>
               </div>
             </div>
             <p className="text-gray-400 mb-6 max-w-sm leading-relaxed">
